@@ -1,7 +1,7 @@
 locals {
   name        = "pgsql-new"
   environment = "test"
-  region      = "us-east-1"
+  region      = "ca-central-1"
   label_order = ["name", "environment"]
 }
 

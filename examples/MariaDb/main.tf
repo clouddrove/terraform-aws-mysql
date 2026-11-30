@@ -2,7 +2,7 @@
 ## Provider block added, Use the Amazon Web Services (AWS) provider to interact with the many resources supported by AWS.
 ####----------------------------------------------------------------------------------
 provider "aws" {
-  region = "ap-south-1"
+  region = "ca-central-1"
 }
 
 ####----------------------------------------------------------------------------------
@@ -30,7 +30,7 @@ module "private_subnets" {
   environment = "test"
   label_order = ["environment", "name"]
 
-  availability_zones = ["ap-south-1a", "ap-south-1b"]
+  availability_zones = ["ca-central-1a", "ca-central-1b"]
   vpc_id             = module.vpc.vpc_id
   type               = "public-private"
   igw_id             = module.vpc.igw_id
