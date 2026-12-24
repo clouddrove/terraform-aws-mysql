@@ -1,7 +1,7 @@
 locals {
   name        = "clouddrove"
   environment = "test"
-  region      = "ap-south-1"
+  region      = "ca-central-1"
   label_order = ["name", "environment"]
 }
 
@@ -9,11 +9,7 @@ locals {
 ## Provider block added, Use the Amazon Web Services (AWS) provider to interact with the many resources supported by AWS.
 ####----------------------------------------------------------------------------------
 provider "aws" {
-<<<<<<< HEAD
-  region = "ca-central-1"
-=======
   region = local.region
->>>>>>> upstream/master
 }
 
 ####----------------------------------------------------------------------------------
@@ -43,11 +39,7 @@ module "private_subnets" {
 
   nat_gateway_enabled = true
 
-<<<<<<< HEAD
-  availability_zones = ["ca-central-1a", "ca-central-1b"]
-=======
   availability_zones = ["${local.region}a", "${local.region}b"]
->>>>>>> upstream/master
   vpc_id             = module.vpc.vpc_id
   type               = "public-private"
   igw_id             = module.vpc.igw_id

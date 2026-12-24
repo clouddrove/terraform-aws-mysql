@@ -1,16 +1,12 @@
 locals {
   name        = "clouddrove"
   environment = "test"
-  region      = "eu-west-1"
+  region      = "ca-central-1"
   label_order = ["name", "environment"]
 }
 
 provider "aws" {
-<<<<<<< HEAD
-  region = "ca-central-1"
-=======
   region = local.region
->>>>>>> upstream/master
 }
 
 module "vpc" {
@@ -32,11 +28,7 @@ module "subnets" {
   environment = local.environment
   label_order = local.label_order
 
-<<<<<<< HEAD
-  availability_zones = ["ca-central-1a", "ca-central-1b", "ca-central-1c"]
-=======
   availability_zones = ["${local.region}a", "${local.region}b", "${local.region}c"]
->>>>>>> upstream/master
   vpc_id             = module.vpc.vpc_id
   type               = "public"
   igw_id             = module.vpc.igw_id
