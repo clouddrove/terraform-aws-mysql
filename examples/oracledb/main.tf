@@ -1,7 +1,7 @@
 locals {
   name        = "clouddrove"
   environment = "test"
-  region      = "ap-south-1"
+  region      = "ca-central-1"
   label_order = ["name", "environment"]
 }
 
